@@ -2,86 +2,32 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wirtualny znicz</title>
 <style>
- html,body{height:100%}
- body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#e5e7eb;text-align:center;
-  background:radial-gradient(ellipse at 50% 62%,#3a2a14 0%,#171220 38%,#07070d 100%);
-  overflow-x:hidden}
- .back{position:absolute;left:16px;top:8px;margin:0;font-size:.9rem}
- .back a{color:#fbbf24}
- h1{margin:50px 0 0;font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:1.5rem;color:#fcd34d}
- .stars{position:fixed;inset:0;pointer-events:none;
-  background-image:radial-gradient(1.5px 1.5px at 10% 15%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 20%,#fff,transparent),radial-gradient(1px 1px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 28%,#fff,transparent),radial-gradient(1px 1px at 20% 35%,#fff,transparent),radial-gradient(1px 1px at 68% 40%,#fff,transparent);
-  opacity:.7;animation:twinkle 5s ease-in-out infinite alternate}
- @keyframes twinkle{from{opacity:.35}to{opacity:.85}}
- .scena{position:relative;width:260px;height:400px;margin:10px auto 0}
- .poswiata{position:absolute;left:50%;top:70px;width:420px;height:420px;margin-left:-210px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,170,50,.45) 0%,rgba(255,120,20,.18) 40%,transparent 70%);
-  animation:glow 2.2s ease-in-out infinite alternate}
- @keyframes glow{0%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.03)}100%{opacity:.8;transform:scale(.98)}}
- svg{position:relative;width:260px;height:400px;overflow:visible}
- .plomien{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.1s ease-in-out infinite alternate}
- .rdzen{transform-box:fill-box;transform-origin:50% 100%;animation:flicker2 .8s ease-in-out infinite alternate}
- @keyframes flicker{
-  0%{transform:scale(1,1) skewX(0deg)}
-  20%{transform:scale(.95,1.06) skewX(-3deg)}
-  45%{transform:scale(1.04,.96) skewX(2.5deg)}
-  70%{transform:scale(.97,1.08) skewX(-2deg)}
-  100%{transform:scale(1.02,.98) skewX(3deg)}}
- @keyframes flicker2{
-  0%{transform:scale(1,1) skewX(1deg)}
-  50%{transform:scale(.92,1.08) skewX(-2deg)}
-  100%{transform:scale(1.05,.96) skewX(2deg)}}
- blockquote{max-width:560px;margin:10px auto 0;padding:0 20px;font-size:1.25rem;font-style:italic;color:#f3e8d0}
- .daty{color:#9ca3af;margin-top:6px;font-size:.95rem}
- .link{margin:26px 0 40px}
- .link a{color:#fbbf24;text-decoration:none;border-bottom:1px dotted #fbbf24}
- .link a:hover{color:#fde68a}
+body { background-color: #1a1420; color: #f3e8d0; font-family: Georgia; text-align: center; }
+h1 { color: #fcd34d; }
+svg { width: 220px; height: 340px; }
+.plomien { transform-box: fill-box; transform-origin: 50% 100%; animation: plomien 0.8s ease-in-out infinite alternate; }
+@keyframes plomien {
+  from { transform: scale(1, 1) skewX(-3deg); }
+  to { transform: scale(0.93, 1.08) skewX(3deg); }
+}
+p { font-style: italic; font-size: 20px; }
 </style>
 </head>
 <body>
-<div class="stars"></div>
-<p class="back"><a href="../index.html">&larr; Strona główna</a></p>
 <h1>Zapal znicz pamięci</h1>
-<div class="scena">
- <div class="poswiata"></div>
- <svg viewBox="0 0 260 400" aria-label="Palący się znicz">
-  <defs>
-   <linearGradient id="szklo" x1="0" x2="1">
-    <stop offset="0" stop-color="#5b0a0a"/><stop offset=".3" stop-color="#c81e1e"/><stop offset=".55" stop-color="#e23b3b"/><stop offset="1" stop-color="#6b0d0d"/>
-   </linearGradient>
-   <linearGradient id="wosk" x1="0" x2="1">
-    <stop offset="0" stop-color="#d9c9a2"/><stop offset=".5" stop-color="#fff4d6"/><stop offset="1" stop-color="#cdb98a"/>
-   </linearGradient>
-   <radialGradient id="ogien" cx="50%" cy="75%" r="70%">
-    <stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#ffc233"/><stop offset="1" stop-color="#f26a0c"/>
-   </radialGradient>
-   <linearGradient id="pokrywa" x1="0" x2="1">
-    <stop offset="0" stop-color="#7a1010"/><stop offset=".5" stop-color="#e03a3a"/><stop offset="1" stop-color="#7a1010"/>
-   </linearGradient>
-  </defs>
-  <!-- szklany kielich -->
-  <path d="M70 215 L190 215 L180 385 Q130 398 80 385 Z" fill="url(#szklo)" stroke="#3b0606" stroke-width="2"/>
-  <path d="M82 230 L92 230 L98 375 L90 373 Z" fill="#fff" opacity=".22"/>
-  <rect x="64" y="205" width="132" height="14" rx="5" fill="url(#pokrywa)" stroke="#3b0606" stroke-width="2"/>
-  <!-- wosk -->
-  <ellipse cx="130" cy="232" rx="50" ry="9" fill="url(#wosk)"/>
-  <path d="M80 232 L80 300 Q130 316 180 300 L180 232 Q130 246 80 232Z" fill="#ffd9a0" opacity=".28"/>
-  <!-- knot -->
-  <rect x="128" y="195" width="4" height="40" rx="2" fill="#2b1a0e"/>
-  <!-- plomien -->
-  <g class="plomien">
-   <path d="M130 196 C100 172 104 140 130 96 C156 140 160 172 130 196Z" fill="url(#ogien)"/>
-  </g>
-  <g class="rdzen">
-   <path d="M130 196 C118 184 120 166 130 146 C140 166 142 184 130 196Z" fill="#fffbe6" opacity=".92"/>
-  </g>
- </svg>
-</div>
-<blockquote>„Odeszli, ale żyją w naszej pamięci. Dopóki o nich pamiętamy, nie przestają być z nami.”</blockquote>
-<p class="daty">Pamiętamy o tych, których już nie ma między nami.</p>
-<p class="link">Więcej o tradycji zapalania zniczy: <a href="https://pl.wikipedia.org/wiki/Wszystkich_%C5%9Awi%C4%99tych" target="_blank" rel="noopener">Uroczystość Wszystkich Świętych – Wikipedia</a></p>
+<svg viewBox="0 0 260 400">
+ <path d="M70 215 L190 215 L180 385 Q130 398 80 385 Z" fill="#c81e1e" stroke="#3b0606" stroke-width="2" />
+ <rect x="64" y="205" width="132" height="14" fill="#8a1414" stroke="#3b0606" stroke-width="2" />
+ <ellipse cx="130" cy="232" rx="50" ry="9" fill="#fff4d6" />
+ <rect x="128" y="195" width="4" height="40" fill="#2b1a0e" />
+ <g class="plomien">
+  <path d="M130 196 C100 172 104 140 130 96 C156 140 160 172 130 196Z" fill="orange" />
+  <path d="M130 196 C118 184 120 166 130 146 C140 166 142 184 130 196Z" fill="#fffbe6" />
+ </g>
+</svg>
+<p>„Odeszli, ale żyją w naszej pamięci. Dopóki o nich pamiętamy, nie przestają być z nami.”</p>
+<p>Pamiętamy o tych, których już nie ma między nami.</p>
 </body>
 </html>
