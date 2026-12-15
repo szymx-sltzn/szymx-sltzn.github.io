@@ -2,31 +2,19 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zadanie 10a – tabele</title>
 <style>
- body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#1f2937;background:#f1f5f9}
- main{max-width:900px;margin:30px auto;background:#fff;padding:26px 36px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
- h1{color:#1e3a8a} h2{color:#1e3a8a;margin-top:34px}
- .para{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start}
- table{border-collapse:collapse}
- .siatka td,.siatka th{border:1px solid #333;width:56px;height:38px;text-align:center}
- .siatka th{background:#cfeaff;font-weight:normal}
- .siatka td.z{background:#c5dba3}
- .inicjaly td{width:30px;height:30px;padding:0}
- .inicjaly td.lit{background:#1e3a8a;border:1px solid #1e3a8a}
- .inicjaly td.pusty{background:#fff}
- .back a{color:#2563eb}
+body { font-family: Arial; margin: 20px; }
+table { margin-bottom: 20px; }
+.siatka td, .siatka th { width: 50px; height: 30px; text-align: center; }
+.siatka th { background-color: lightblue; }
+.z { background-color: lightgreen; }
 </style>
 </head>
 <body>
-<main>
-<p class="back"><a href="../index.html">&larr; Strona główna</a></p>
-<h1>Zadanie 10a – tabele</h1>
-<h2>Tabela 1 i tabela 2</h2>
-<p>Po lewej tabela zwykła (zielone komórki to te, które po prawej zostały scalone), po prawej tabela ze scalonymi komórkami.</p>
-<div class="para">
-<table class="siatka">
+<h1>Zadanie 10a</h1>
+<h2>Tabela 1</h2>
+<table border="1" class="siatka">
  <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
  <tr><th>2</th><td>a</td><td class="z">b</td><td class="z">c</td><td>d</td><td>e</td></tr>
  <tr><th>3</th><td>f</td><td>g</td><td>h</td><td>i</td><td class="z">j</td></tr>
@@ -34,26 +22,16 @@
  <tr><th>5</th><td class="z">p</td><td class="z">q</td><td class="z">r</td><td>s</td><td>t</td></tr>
  <tr><th>6</th><td class="z">u</td><td class="z">v</td><td class="z">w</td><td>y</td><td>z</td></tr>
 </table>
-<table class="siatka">
+<h2>Tabela 2</h2>
+<table border="1" class="siatka">
  <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
- <tr><th>2</th><td>a</td><td colspan="2" class="z">b, c</td><td>d</td><td>e</td></tr>
- <tr><th>3</th><td>f</td><td>g</td><td>h</td><td>i</td><td rowspan="2" class="z">j, o</td></tr>
- <tr><th>4</th><td>k</td><td>l</td><td>m</td><td>n</td></tr>
- <tr><th>5</th><td colspan="3" rowspan="2" class="z">p, q, r, u, v, w</td><td>s</td><td>t</td></tr>
- <tr><th>6</th><td>y</td><td>z</td></tr>
+ <tr><th>2</th><td>a</td><td>b</td><td>c</td><td>d</td><td>e</td></tr>
+ <tr><th>3</th><td>f</td><td colspan="3" rowspan="3" class="z">g, h, i, l, m, n, q, r, s</td><td>j</td></tr>
+ <tr><th>4</th><td>k</td><td>o</td></tr>
+ <tr><th>5</th><td>p</td><td>t</td></tr>
+ <tr><th>6</th><td>u</td><td>v</td><td>w</td><td>y</td><td>z</td></tr>
 </table>
-</div>
-<h2>Tabela 3 – inicjały S G</h2>
-<p>Litery utworzono ze scalonych komórek (colspan i rowspan).</p>
-<table class="inicjaly">
-  <tr><td class="lit" colspan="5"></td><td class="pusty"></td><td class="lit" colspan="5"></td></tr>
-  <tr><td class="lit" rowspan="3"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="lit" rowspan="6"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td></tr>
-  <tr><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td></tr>
-  <tr><td class="lit" colspan="4"></td><td class="pusty"></td><td class="pusty"></td><td class="lit" colspan="3"></td></tr>
-  <tr><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="lit" rowspan="3"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="lit" rowspan="3"></td></tr>
-  <tr><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td><td class="pusty"></td></tr>
-  <tr><td class="lit" colspan="4"></td><td class="pusty"></td><td class="lit" colspan="3"></td></tr>
-</table>
-</main>
+<hr>
+<p>Autor: Szymon Górowski, klasa 4D</p>
 </body>
 </html>
